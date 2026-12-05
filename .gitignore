@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+
+# Keys
+*.pem
+*.key
+id_*
+
+# macOS
+.DS_Store
+
+# DNS logs from network
+data/raw/
+*.log
+*.db
+
+.env
+
