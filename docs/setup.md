@@ -12,8 +12,8 @@ Goal: SSH login with a key only, no password or root login.
 3. Updated the system Kernel 6.18.50 → 6.18.65.
 4. Turned off password and root login over SSH. Logging in locally on the
    Pi with a keyboard still uses the password, but over SSH the only way
-   in is the key: the passphrase unlocks the key on the Mac, and the Mac
-   uses it to sign a challenge from the Pi.
+   in is the key: the Mac keeps the passphrase in its keychain, unlocks the key with it,
+   and uses the key to sign a challenge from the Pi.
 
    Password login was still on because Raspberry Pi Imager (cloud-init)
    had written `PasswordAuthentication yes` to
