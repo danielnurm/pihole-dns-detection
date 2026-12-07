@@ -8,8 +8,7 @@ Goal: SSH login with a key only, no password or root login.
    The Pi moves to my home network later.
 2. Used an existing ed25519 key pair, the same one I use for GitHub.
    Copied the public key to the Pi with `ssh-copy-id` and added a
-   passphrase to the private key with `ssh-keygen -p`, so a stolen key
-   file is useless without the passphrase.
+   passphrase to the private key with `ssh-keygen -p`. A stolen key can't be used without the passphrase, but the passphrase can be guessed offline without any limit, so it has to be strong.
 3. Updated the system Kernel 6.18.50 → 6.18.65.
 4. Turned off password and root login over SSH. Logging in locally on the
    Pi with a keyboard still uses the password, but over SSH the only way
