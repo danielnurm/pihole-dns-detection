@@ -11,7 +11,7 @@ Reason: cloud-init and package updates can overwrite those files. So rather have
 
 ## Logs disappear
 
-Logs are lost every time the device reboots or shuts down. Reason is that in the configuration Storage is set to volatile, so logs are kept only in RAM.
+Logs currently disappear every time the device reboots or shuts down. Reason is that in configurations storage is set at volatile.
 
 ```
 cat /usr/lib/systemd/journald.conf.d/40-rpi-volatile-storage.conf
@@ -19,9 +19,9 @@ cat /usr/lib/systemd/journald.conf.d/40-rpi-volatile-storage.conf
 Storage=volatile
 ```
 
-Admin settings go under /etc, so the change is made there instead of the Raspberry Pi OS file in /usr/lib.
+Admin settings are put in /etc so the change is made there.
 
-New file /etc/systemd/journald.conf.d/50-persistent.conf:
+New file in /etc/systemd/journald.conf.d/50-persistent.conf
 
 ```
 [Journal]
@@ -29,8 +29,8 @@ Storage=persistent
 SystemMaxUse=100M
 ```
 
-When the 100M limit is reached the oldest logs get deleted.
+This means when the 100mb limit is reached the old ones get deleted.
 
-Alternatives: Could have changed the 40-rpi-volatile-storage.conf file directly, but an update can overwrite it and that is not where own changes are supposed to be made.
+Alternatives: Could directly have changed the file 40-rpi-volatile-storage.conf but there is risk of losing it and that is not where own changes are supposed to be implemented.
 
-The OS keeps logs in RAM so the SD card doesn't wear out from constant writes. Persistent logs wear the card more, but without them there is no way to find out afterwards what happened on the PI.
+Risk of wearing out the SD card because the logs are written to it all the time, but without them I can't find out afterwards what happened on the Pi.
