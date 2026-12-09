@@ -1,6 +1,6 @@
 # Decisions
 
-## SSH hardening file
+## SSH hardening file (6.12.2026)
 
 Decision: Put the SSH hardening in /etc/ssh/sshd_config.d/10-hardening.conf
 
@@ -8,10 +8,11 @@ Alternatives: Edit sshd_config directly, or change the yes in 50-cloud-init.conf
 
 Reason: cloud-init and package updates can overwrite those files. So rather have own created file.
 
-
-## Logs disappear
+## Logs disappear (8.12.2026)
 
 Logs currently disappear every time the device reboots or shuts down. Reason is that in configurations storage is set at volatile.
+
+Can see the volatile setting in this .conf file
 
 ```
 cat /usr/lib/systemd/journald.conf.d/40-rpi-volatile-storage.conf
@@ -34,3 +35,5 @@ This means when the 100mb limit is reached the old ones get deleted.
 Alternatives: Could directly have changed the file 40-rpi-volatile-storage.conf but there is risk of losing it and that is not where own changes are supposed to be implemented.
 
 Risk of wearing out the SD card because the logs are written to it all the time, but without them I can't find out afterwards what happened on the Pi.
+
+Result (9.12.2026): A day later rebooting `journalctl --list-boots` shows the earlier boots. Logs are now kept on the SD card.

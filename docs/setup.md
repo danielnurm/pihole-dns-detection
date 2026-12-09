@@ -1,4 +1,4 @@
-# Setup and hardening
+# Setup and hardening 
 
 Raspberry Pi 4, controlled over SSH from my Mac.
 
@@ -22,8 +22,9 @@ Goal: SSH login with a key only, no password or root login.
    finds. So I created `10-hardening.conf`, which is read before the
    cloud-init file:
 
-   PasswordAuthentication no
-   PermitRootLogin no
+   `PasswordAuthentication no`
+
+   `PermitRootLogin no`
 
    Checked with `sudo sshd -T` (both now `no`) and tested from a new
    terminal with the old session still open: key login works, and
@@ -31,3 +32,10 @@ Goal: SSH login with a key only, no password or root login.
 
    Now the only ways in are SSH with my key from the Mac, or logging in
    locally on the Pi.
+5. Made journald logs persistent, more of this in decisions.md
+6. Pi transferred to home router via LAN connection. Reserved an address in the router for the Pi's MAC address. Reason for reserving the address is that the PI is to become DNS server, means that its address can't change.
+7. Firewall (ufw). Default: deny (incoming), allow (outgoing), disabled (routed). Allowed ports 22, 53, 80, 443 only from my home network. This protects the Pi's services from other networks: only devices in my home network can even connect to them. The SSH key only protects the login.
+
+## Problems
+
+Clock is wrong when booted, meaning time continues from when last shutdown.
