@@ -37,3 +37,11 @@ Alternatives: Could directly have changed the file 40-rpi-volatile-storage.conf 
 Risk of wearing out the SD card because the logs are written to it all the time, but without them I can't find out afterwards what happened on the Pi.
 
 Result (9.12.2026): A day later rebooting `journalctl --list-boots` shows the earlier boots. Logs are now kept on the SD card.
+
+## Pi-hole (11.12.2026)
+
+Options: eth0, Cloudflare, StevenBlack, query logging on, privacy 0 (show everything)
+
+Choosing upstream (DNSSEC) which is Cloudflare. Cloudflare suits this project best because it doesn't filter responses. This way the answers the PI gets are real and not changed by the upstream. If the upstream filtered responses, the upstream's own blocks would get mixed into the data.
+
+Privacy 0 because the rules need to know which device asked which name.
