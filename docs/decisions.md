@@ -44,4 +44,7 @@ Options: eth0, Cloudflare, StevenBlack, query logging on, privacy 0 (show everyt
 
 Choosing upstream (DNSSEC) which is Cloudflare. Cloudflare suits this project best because it doesn't filter responses. This way the answers the PI gets are real and not changed by the upstream. If the upstream filtered responses, the upstream's own blocks would get mixed into the data.
 
-Privacy 0 because the rules need to know which device asked which name.
+Privacy 0 because the rules need to know which device asked which name, levels 1–3 would hide that.
+Price is that I (or anyone who gets into the admin page) can see every device's queries. Nobody else uses the wifi but me so no need for permissions.
+
+## Pi-hole (13.12.2026)
