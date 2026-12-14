@@ -47,4 +47,8 @@ Choosing upstream (DNSSEC) which is Cloudflare. Cloudflare suits this project be
 Privacy 0 because the rules need to know which device asked which name, levels 1–3 would hide that.
 Price is that I (or anyone who gets into the admin page) can see every device's queries. Nobody else uses the wifi but me so no need for permissions.
 
-## Pi-hole (13.12.2026)
+## DNS (14.12.2026)
+
+Switched alternate to home router, but decided it was better off alternative set as empty since some querys would be directed around PI (meaning straight through router), even when PI is on, and those querys wouldn't show in the logs.
+
+The cost of this is, that PI has to be on 24/7, if I want to use the wifi, if I dont touch router settings.
