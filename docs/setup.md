@@ -51,6 +51,7 @@ Goal: SSH login with a key only, no password or root login.
 
 (14.12.2026) When PI is off, nothing gets logged. This also means currently wifi is unusable without PI on.
 
+(14.12.2026) By using brave browser, setting (select DNS provider). Changed provider from OS -> Cloudflare(1.1.1.1). The brave DNS-querys did not show anymore in the PI-hole query. Changing the provider shows in the pihole. Changing the provider shows in the pihole only as one lookup of the DNS over https, server's name (chrome.cloudflare-dns.com / dns.google), after that nothing from the browser.
 
 ## Problems
 
