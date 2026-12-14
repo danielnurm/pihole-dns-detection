@@ -2,6 +2,18 @@
 
 A hardened Raspberry Pi running Pi-hole as the DNS server for my home network. I use it to collect DNS logs, test what the logs can't see, and next I'll write detection rules from my own data. Personal project for learning SOC work and understanding how DNS traffic in a real network looks.
 
+## Network
+
+```mermaid
+flowchart LR
+    H[Home devices] --> R[Router] --> I[Internet]
+    H -->|DNS| P[Pi-hole]
+    P -->|upstream| C[Cloudflare]
+    H -.->|"bypasses: VPN, browser DoH, hardcoded 8.8.8.8"| I
+```
+
+The router tells devices to use Pi-hole for DNS, but the Pi isn't in the traffic path, so anything that picks its own DNS goes around it.
+
 ## Tools
 
 - Raspberry Pi 4 (2gb ram)
