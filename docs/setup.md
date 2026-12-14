@@ -43,7 +43,19 @@ Goal: SSH login with a key only, no password or root login.
 
     Admin page works both http and https. Both are open for this project. But will be using https for admin usage, for more safety.
 11. (13.12.2026) Set PI-hole preferred DNS-server for my router. Done by router DHCP settings.Alternate DNS empty. Leasetime 120->10 min. Because when I shut down the Pi and clear the field, devices get the change within minutes.
+12. (14.12.2026) Switched alternate to home router, but decided it was better off alternative set as empty since some querys would be directed around PI, (meaning straight through router)
+
+## What the logs can't see
+
+(14.12.2026) Devices using VPN. DNS-querys go to VPN's DNS-server, so PI doesn't see them.
+
+(14.12.2026) When PI is off, nothing gets logged. This also means currently wifi is unusable without PI on.
+
 
 ## Problems
 
 Clock is wrong when booted, meaning time continues from when last shutdown.
+
+Router DNS change didnt apply right away, devices kept old DHCP info until lease ran out (10 min). Wifi off/on fixed it
+
+Had a problem not seeing certain DNS-querys made from iOS phone. There still was some querys done from mobile. Had VPN accidentaly on, which directs DNS-querys to VPN's DNS-server. When turned VPN off, querys started to flood in. Noticed how certain querys went through even with VPN on. For example `gateway.icloud.com`, `19-courier2.push.apple.com`. This is probably because iOS routes certain Apple services outside the VPN.
