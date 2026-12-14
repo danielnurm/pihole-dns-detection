@@ -49,14 +49,20 @@ Goal: SSH login with a key only, no password or root login.
 
 (14.12.2026) Devices using VPN. DNS-querys go to VPN's DNS-server, so PI doesn't see them.
 
-(14.12.2026) When PI is off, nothing gets logged. This also means currently wifi is unusable without PI on.
+(14.12.2026) When PI is off, nothing gets logged. 
 
-(14.12.2026) By using brave browser, setting (select DNS provider). Changed provider from OS -> Cloudflare(1.1.1.1). The brave DNS-querys did not show anymore in the PI-hole query. Changing the provider shows in the pihole. Changing the provider shows in the pihole only as one lookup of the DNS over https, server's name (chrome.cloudflare-dns.com / dns.google), after that nothing from the browser.
+(14.12.2026) By using brave browser, setting (select DNS provider). Changed provider from OS -> Cloudflare(1.1.1.1). The brave DNS-querys did not show anymore in the PI-hole query. Changing the provider shows in the pihole only as one lookup of the DNS over https, server's name (chrome.cloudflare-dns.com / dns.google), after that nothing from the browser.
+
+(14.12.2026) Tested google's hardcoded dns address `@8.8.8.8` from terminal with `dig @8.8.8.8 juustoportti.fi` and also ` ebay.com`. These would not show up in pi-hole query. Reason is because we are giving a straight up IP-adress where to direct the DNS-query.
+
+(14.12.2026) Checked IPv6 DNS from mac and phone. Both only use PI (.59) as DNS, so no IPv6 bypass right now.
 
 ## Problems
 
 Clock is wrong when booted, meaning time continues from when last shutdown.
 
 Router DNS change didnt apply right away, devices kept old DHCP info until lease ran out (10 min). Wifi off/on fixed it
+
+Wifi is currently unusable without PI on.
 
 Had a problem not seeing certain DNS-querys made from iOS phone. There still was some querys done from mobile. Had VPN accidentaly on, which directs DNS-querys to VPN's DNS-server. When turned VPN off, querys started to flood in. Noticed how certain querys went through even with VPN on. For example `gateway.icloud.com`, `19-courier2.push.apple.com`. This is probably because iOS routes certain Apple services outside the VPN.
