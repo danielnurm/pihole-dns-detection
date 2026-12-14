@@ -9,7 +9,7 @@ flowchart LR
     H[Home devices] --> R[Router] --> I[Internet]
     H -->|DNS| P[Pi-hole]
     P -->|upstream| C[Cloudflare]
-    H -.->|"bypasses: VPN, browser DoH, hardcoded 8.8.8.8"| I
+    H -.->|"bypasses: VPN, browser DoH, hardcoded DNS"| I
 ```
 
 The router tells devices to use Pi-hole for DNS, but the Pi isn't in the traffic path, so anything that picks its own DNS goes around it.
