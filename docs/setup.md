@@ -57,12 +57,14 @@ Goal: SSH login with a key only, no password or root login.
 
 (14.12.2026) Checked IPv6 DNS from mac and phone. Both only use PI (.59) as DNS, so no IPv6 bypass right now.
 
+(15.12.2026) Tested rebooting, to see all the settings stayed. By using `dig @<piIPaddress></piipaddress> juustoportti.fi, sudo ufw status verbose, ip a, journalctl --list-boots`. Ufw settings stayed, ip address stayed .59, logs were fine and Pi-hole answered (NOERROR).
+
 ## Problems
 
 Clock is wrong when booted, meaning time continues from when last shutdown.
 
 Router DNS change didnt apply right away, devices kept old DHCP info until lease ran out (10 min). Wifi off/on fixed it
 
-Wifi is currently unusable without PI on.
+Wifi is unusable without PI on.
 
 Had a problem not seeing certain DNS-querys made from iOS phone. There still was some querys done from mobile. Had VPN accidentaly on, which directs DNS-querys to VPN's DNS-server. When turned VPN off, querys started to flood in. Noticed how certain querys went through even with VPN on. For example `gateway.icloud.com`, `19-courier2.push.apple.com`. This is probably because iOS routes certain Apple services outside the VPN.
