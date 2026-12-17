@@ -32,28 +32,45 @@ Both rows had reply_type 2, which confirms the mapping.
 
 Pi-hole makes reverse queries to find the hostname for a clients IP address, unless it already knows the name. Home network addresses are private, so public DNS has no names for them, and many of these lookups get reply_type 2 (NXDOMAIN).
 
-These queries come from the Pi itself, so their client is 192.168.10.59. If the rules counted them, the Pi would look like an infected device with many NXDOMAIN replies. To avoid these false alarms, the rules exclude queries where client is 192.168.10.59. 127.0.0.1 is also the Pi itself (localhost), but i kept it in for now.
+These queries come from the Pi itself, so their client is `127.0.0.1`. If the rules counted them, the Pi would look like an infected device with many NXDOMAIN replies. To avoid these false alarms, the rules filter out .arpa domains.
 
 ## Rule 1: NXDOMAIN spike
 
 This rule needs to see how many NXDOMAIN attempts come from each device currently. reply_type 2 = NXDOMAIN in the pi-hole db.
 
-`select client, count(*) from queries where reply_type = 2 and client != '192.168.10.59' group by client; `
+`select client, count(*) from queries where reply_type = 2 group by client; `
+
+
 
 | client               | NXDOMAIN |
 | -------------------- | -------- |
-| 127.0.0.1            | 186      |
+| 127.0.0.1            | 191      |
 | 192.168.10.179       | 110      |
-| 192.168.10.183 (mac) | 4411     |
-| 192.168.10.21        | 265      |
+| 192.168.10.183 (mac) | 4487     |
+| 192.168.10.21        | 273      |
+| 192.168.10.59        | 1        |
 
 This is alot. So i checked what the mac is actually asking:
 
-`select domain, count(*) as n from queries where reply_type = 2 and client = '192.168.10.183' group by domain order by n desc limit 10;`
+`select domain, count(*) as n from queries where reply_type = 2 and client = '192.168.10.183' group by domain order by n desc limit 10;` result:
 
-Macs top ten NXDOMAINS are mask.icloud.com, in-addr.arpa, _dns-sd._udp + similar ones. Top 10 covers 4164 of the 4411.
 
-Checked the domains from the internet: https://developer.apple.com/icloud/prepare-your-network-for-icloud-private-relay/
+| domain                                                                   | n    |
+| ------------------------------------------------------------------------ | ---- |
+| mask.icloud.com                                                          | 1381 |
+| 183.10.168.192.in-addr.arpa                                              | 865  |
+| lb._dns-sd._udp.0.10.168.192.in-addr.arpa                                | 519  |
+| lb._dns-sd._udp.lan                                                      | 514  |
+| db._dns-sd._udp.0.10.168.192.in-addr.arpa                                | 214  |
+| b._dns-sd._udp.lan                                                       | 214  |
+| b._dns-sd._udp.0.10.168.192.in-addr.arpa                                 | 214  |
+| db._dns-sd._udp.lan                                                      | 209  |
+| 0.0.4.0.0.0.0.0.0.0.0.0.0.0.0.0.3.0.0.0.5.0.8.0.0.2.0.1.3.0.6.2.ip6.arpa | 54   |
+| 184.133.66.98.in-addr.arpa                                               | 50   |
+
+
+
+Macs top ten NXDOMAINS are mask.icloud.com, in-addr.arpa, _dns-sd._udp + similar ones. Top 10 covers 4234 of the 4487. Checked the domains from the internet: https://developer.apple.com/icloud/prepare-your-network-for-icloud-private-relay/
 
 None of it looks like malware, its normal os noise. mask.icloud.com is pi-hole blocking icloud private relay on purpose so the mac cant bypass it. in-addr.arpa is reverse lookups, the mac asks its own name. _dns-sd._udp is just mac searching for nearby devices on the network.
 
