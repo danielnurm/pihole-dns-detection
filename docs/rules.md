@@ -50,6 +50,8 @@ This rule needs to see how many NXDOMAIN attempts come from each device currentl
 | 192.168.10.21        | 273      |
 | 192.168.10.59        | 1        |
 
+- At first did this without .59 which is the pi, because thought pi-hole's reverse lookups came from .59 and their NXDOMAINs would be wise to exclude from the rule. Then realized this would make the rule oblivious to queries FROM the pi to outside. Checked it, and .59 had only 1 NXDOMAIN, the reverse lookups actually come from 127.0.0.1.
+
 This is alot. So i checked what the mac is actually asking:
 
 `select domain, count(*) as n from queries where reply_type = 2 and client = '192.168.10.183' group by domain order by n desc limit 10;` result:
@@ -67,8 +69,6 @@ This is alot. So i checked what the mac is actually asking:
 | db._dns-sd._udp.lan                                                      | 209  |
 | 0.0.4.0.0.0.0.0.0.0.0.0.0.0.0.0.3.0.0.0.5.0.8.0.0.2.0.1.3.0.6.2.ip6.arpa | 54   |
 | 184.133.66.98.in-addr.arpa                                               | 50   |
-
-
 
 Macs top ten NXDOMAINS are mask.icloud.com, in-addr.arpa, _dns-sd._udp + similar ones. Top 10 covers 4234 of the 4487. Checked the domains from the internet: https://developer.apple.com/icloud/prepare-your-network-for-icloud-private-relay/
 
