@@ -51,6 +51,7 @@ This rule needs to see how many NXDOMAIN attempts come from each device currentl
 | 192.168.10.59        | 1        |
 
 - At first did this without .59 which is the pi, because thought pi-hole's reverse lookups came from .59 and their NXDOMAINs would be wise to exclude from the rule. Then realized this would make the rule oblivious to queries FROM the pi to outside. Checked it, and .59 had only 1 NXDOMAIN, the reverse lookups actually come from 127.0.0.1.
+- The fact that .59 has so little NXDOMAINS makes it also easier for the rule to catch something on it. Since it would be very unusal to have many NXDOMAIN reply_types.
 
 This is alot. So i checked what the mac is actually asking:
 
@@ -75,3 +76,72 @@ Macs top ten NXDOMAINS are mask.icloud.com, in-addr.arpa, _dns-sd._udp + similar
 None of it looks like malware, its normal os noise. mask.icloud.com is pi-hole blocking icloud private relay on purpose so the mac cant bypass it. in-addr.arpa is reverse lookups, the mac asks its own name. _dns-sd._udp is just mac searching for nearby devices on the network.
 
 So just counting NXDOMAINs per day doesnt work as a rule. The noise has to be filtered out first, then look at bursts (lots of NXDOMAINs in a short time).
+
+For iphone:
+
+`select domain, count(*) as n from queries where reply_type =2 and client = '192.168.10.21' group by domain;`
+
+
+| domain                                                               | n   |
+| -------------------------------------------------------------------- | --- |
+| _aaplcache._tcp.lan                                                  | 2   |
+| _aaplcache1._tcp.lan                                                 | 2   |
+| _aaplcache2._tcp.lan                                                 | 2   |
+| _aaplcache3._tcp.lan                                                 | 2   |
+| _aaplcache4._tcp.lan                                                 | 2   |
+| lb._dns-sd._udp.0.10.168.192.in-addr.arpa                            | 1   |
+| lb._dns-sd._udp.192.229.26.10.in-addr.arpa                           | 1   |
+| lb._dns-sd._udp.lan                                                  | 1   |
+| local                                                                | 144 |
+| mask.icloud.com                                                      | 110 |
+| productreviews.shopifycdn.com                                        | 1   |
+| this-url-does-not-exist-e30a9849-f1db-4594-8398-a14b52cd9c64.invalid | 2   |
+| zconsent                                                             | 2   |
+| zconsent.lan                                                         | 1   |
+
+For this needs to be filtered out local and mask.icloud.com because they are fine. Local is phones local device seeking from network and mask.icloud.com is fine as previously mentioned in mac related.
+
+SQL promt with filters:
+
+`select client, count(*) as n from queries where reply_type = 2 and domain != 'mask.icloud.com' and domain != 'local' and domain not like '%.arpa' and domain not like '%_dns-sd._udp%' group by client order by n desc;`
+
+Result:
+
+
+| client                 | NXDOMAIN |
+| ---------------------- | -------- |
+| 192.168.10.179         | 110      |
+| 192.168.10.183 (mac)   | 73       |
+| 192.168.10.21 (iphone) | 16       |
+| 192.168.10.59 (pi)     | 1        |
+
+For .179:
+
+SQL promt: `select domain, count(*) as n from queries where client = '192.168.10.179' and reply_type = 2 group by domain`
+
+
+| domain                       | n  |
+| ---------------------------- | -- |
+| ^P^[b^K^B                    | 2  |
+| 1.0.0.1                      | 4  |
+| 13.57.103.160                | 1  |
+| 149.112.112.112              | 3  |
+| 18.196.84.2                  | 1  |
+| 54.241.201.211               | 1  |
+| 9.9.9.9                      | 5  |
+| ps5cel.np.dl.playstation.net | 91 |
+| �^Xb^K^B                    | 2  |
+
+Can filter out ps5cel.np.dl.playstation.net, thats normal activity. The ps5 also asked for other dns servers (Quad9, Cloudflare) as domains.
+
+With the new addition of filter I get:
+
+`select client, count(*) as n from queries where reply_type = 2 and domain != 'mask.icloud.com' and domain != 'local' and domain != 'ps5cel.np.dl.playstation.net' and domain not like '%.arpa' and domain not like '%_dns-sd._udp%' group by client order by n desc;`
+
+
+| client                 | NXDOMAIN |
+| ---------------------- | -------- |
+| 192.168.10.183 (mac)   | 73       |
+| 192.168.10.179 (ps5)   | 19       |
+| 192.168.10.21 (iphone) | 16       |
+| 192.168.10.59 (pi)     | 1        |
